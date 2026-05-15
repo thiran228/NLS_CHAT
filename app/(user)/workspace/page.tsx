@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { Suspense, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import UserSidebar from "@/components/layout/UserSidebar";
@@ -110,7 +110,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactElement }[] = [
   { id: "account",    label: "Account",    icon: <AccountIcon /> },
 ];
 
-export default function WorkspacePage() {
+function WorkspacePageInner() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<Tab>(() => {
@@ -295,5 +295,13 @@ export default function WorkspacePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function WorkspacePage() {
+  return (
+    <Suspense fallback={null}>
+      <WorkspacePageInner />
+    </Suspense>
   );
 }

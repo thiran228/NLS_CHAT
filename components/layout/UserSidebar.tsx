@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useCallback, useEffect } from "react";
+import React, { Suspense, useState, useRef, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore, useChatStore } from "@/lib/stores";
@@ -99,7 +99,7 @@ const GLOBAL_CSS = `
   ._sb_resize_handle:hover::after { background:#5B5BD6; }
 `;
 
-export default function UserSidebar() {
+function UserSidebarInner() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -576,5 +576,13 @@ export default function UserSidebar() {
         <MenuIcon />
       </button>
     </>
+  );
+}
+
+export default function UserSidebar() {
+  return (
+    <Suspense fallback={null}>
+      <UserSidebarInner />
+    </Suspense>
   );
 }
