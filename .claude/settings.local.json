@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(ls \"D:/CDADEZZ/Backend/project-nls-backend\")",
+      "Read(//d/CDADEZZ/Backend/project-nls-backend/**)"
+    ]
+  }
+}
