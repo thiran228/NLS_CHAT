@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import ProviderShell from "@/components/provider/ProviderShell";
+import ProviderShell from "@/modules/provider/shell/ProviderShell";
 import { useAuthStore } from "@/lib/stores";
 import { agentsApi, type Agent, type IntakeQuestion } from "@/lib/api";
 

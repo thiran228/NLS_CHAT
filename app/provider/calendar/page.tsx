@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ProviderShell from "@/components/provider/ProviderShell";
+import ProviderShell from "@/modules/provider/shell/ProviderShell";
 
 const ChevronLeftIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="15 18 9 12 15 6"/></svg>

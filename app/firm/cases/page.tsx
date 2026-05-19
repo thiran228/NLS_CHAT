@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 
 const SearchIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">

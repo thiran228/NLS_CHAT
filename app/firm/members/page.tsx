@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 
 const PlusIcon = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

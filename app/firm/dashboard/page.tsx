@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 import { useAuthStore } from "@/lib/stores";
 
 /* ── Icons ── */
@@ -222,7 +222,7 @@ export default function FirmDashboardPage() {
           </div>
           <div className="flex items-center gap-3">
             <button
-              onClick={() => router.push("/provider-email-login")}
+              onClick={() => router.push("/provider/login")}
               className="px-4 py-2.5 rounded-xl text-[13px] font-semibold transition-colors"
               style={{ background: "white", border: "1.5px solid #E0DDD8", color: "#1C1917" }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = "#2A7D4F"; e.currentTarget.style.color = "#2A7D4F"; }}
@@ -231,7 +231,7 @@ export default function FirmDashboardPage() {
               Provider Sign In
             </button>
             <button
-              onClick={() => router.push("/provider-signup")}
+              onClick={() => router.push("/provider/signup")}
               className="px-4 py-2.5 rounded-xl text-[13px] font-semibold text-white transition-colors"
               style={{ background: "#2A7D4F" }}
               onMouseEnter={e => (e.currentTarget.style.background = "#1E6040")}

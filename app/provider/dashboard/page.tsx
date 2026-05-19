@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import ProviderShell from "@/components/provider/ProviderShell";
+import ProviderShell from "@/modules/provider/shell/ProviderShell";
 import { useAuthStore } from "@/lib/stores";
 
 /* ── PRD feature: AI takeover toggle ── */

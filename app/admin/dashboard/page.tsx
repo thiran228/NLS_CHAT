@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import AdminShell from "@/components/admin/AdminShell";
+import AdminShell from "@/modules/admin/shell/AdminShell";
 import { useAuthStore } from "@/lib/stores";
 
 /* ── PRD: Maintenance mode banner ── */
@@ -213,7 +213,7 @@ export default function AdminDashboardPage() {
             <h1 className="text-[22px] font-semibold text-[#1C1917]">Overview</h1>
             <p className="text-[13px] text-[#9CA3AF] mt-0.5">Platform health at a glance — last 30 days</p>
           </div>
-          <button onClick={() => router.push("/firm-signup")}
+          <button onClick={() => router.push("/firm/signup")}
             className="flex items-center gap-2 px-4 py-2.5 rounded-[14px] text-[13px] font-medium text-white transition-all"
             style={{ background: "#2A7D4F" }}
             onMouseEnter={e => (e.currentTarget.style.background = "#1E6040")}

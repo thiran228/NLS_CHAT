@@ -19,7 +19,7 @@ export default function Home() {
     if (!_hydrated) return;
 
     if (!isAuthenticated || !user) {
-      router.replace("/dashboard");
+      router.replace("/user/dashboard");
       return;
     }
 
@@ -27,7 +27,7 @@ export default function Home() {
       case "admin":      router.replace("/admin/dashboard");    break;
       case "provider":   router.replace("/provider/dashboard"); break;
       case "firm_admin": router.replace("/firm/dashboard");     break;
-      default:           router.replace("/dashboard");          break;
+      default:           router.replace("/user/dashboard");     break;
     }
   }, [_hydrated, isAuthenticated, user, router]);
 

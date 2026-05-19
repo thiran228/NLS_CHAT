@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import ProviderShell from "@/components/provider/ProviderShell";
+import ProviderShell from "@/modules/provider/shell/ProviderShell";
 
 const SearchIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">

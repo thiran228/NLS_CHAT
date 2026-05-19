@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 import { useAuthStore } from "@/lib/stores";
 
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {

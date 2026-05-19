@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 import { useAuthStore } from "@/lib/stores";
 import { providersApi } from "@/lib/api";
 
@@ -29,7 +29,7 @@ export default function FirmProvidersPage() {
             <h1 className="text-[22px] font-semibold text-[#1C1917]">Providers</h1>
             <p className="text-[13px] text-[#9CA3AF] mt-0.5">Manage providers registered under your firm</p>
           </div>
-          <button onClick={() => router.push("/provider-signup")}
+          <button onClick={() => router.push("/provider/signup")}
             className="flex items-center gap-2 px-4 py-2.5 rounded-[14px] text-[13px] font-medium text-white transition-all"
             style={{ background: "#2A7D4F" }}
             onMouseEnter={e => (e.currentTarget.style.background = "#1E6040")}
@@ -63,7 +63,7 @@ export default function FirmProvidersPage() {
               </div>
               <p className="text-[14px] font-medium text-[#1C1917]">No providers yet</p>
               <p className="text-[13px] text-[#9CA3AF]">Register your first provider to get started</p>
-              <button onClick={() => router.push("/provider-signup")}
+              <button onClick={() => router.push("/provider/signup")}
                 className="mt-2 px-5 py-2.5 rounded-[14px] text-[13px] font-medium text-white"
                 style={{ background: "#2A7D4F" }}>
                 Register Provider

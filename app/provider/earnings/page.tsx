@@ -1,6 +1,6 @@
 "use client";
 
-import ProviderShell from "@/components/provider/ProviderShell";
+import ProviderShell from "@/modules/provider/shell/ProviderShell";
 
 const TrendUpIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

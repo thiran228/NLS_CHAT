@@ -1,6 +1,6 @@
 "use client";
 
-import AdminShell from "@/components/admin/AdminShell";
+import AdminShell from "@/modules/admin/shell/AdminShell";
 
 const TrendUpIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>

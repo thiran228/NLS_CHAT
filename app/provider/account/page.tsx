@@ -1,7 +1,7 @@
 "use client";
 
-import ProviderShell from "@/components/provider/ProviderShell";
-import ProviderAccountSection from "@/components/account/ProviderAccountSection";
+import ProviderShell from "@/modules/provider/shell/ProviderShell";
+import ProviderAccountSection from "@/modules/provider/account/ProviderAccountSection";
 
 export default function ProviderAccountPage() {
   return (

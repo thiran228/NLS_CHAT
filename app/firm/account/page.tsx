@@ -1,6 +1,6 @@
 "use client";
 
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 import { useAuthStore } from "@/lib/stores";
 
 export default function FirmAccountPage() {

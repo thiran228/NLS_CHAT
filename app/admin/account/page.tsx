@@ -1,7 +1,7 @@
 "use client";
 
-import AdminShell from "@/components/admin/AdminShell";
-import AdminAccountSection from "@/components/account/AdminAccountSection";
+import AdminShell from "@/modules/admin/shell/AdminShell";
+import AdminAccountSection from "@/modules/admin/account/AdminAccountSection";
 
 export default function AdminAccountPage() {
   return (

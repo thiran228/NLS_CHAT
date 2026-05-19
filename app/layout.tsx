@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import StoreHydration from "@/components/StoreHydration";
+import StoreHydration from "@/components/providers/StoreHydration";
 
 export const metadata: Metadata = {
   title: "NLS Chat — Professional Services Marketplace",

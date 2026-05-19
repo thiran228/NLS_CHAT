@@ -1,6 +1,6 @@
 "use client";
 
-import FirmShell from "@/components/firm/FirmShell";
+import FirmShell from "@/modules/firm/shell/FirmShell";
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (

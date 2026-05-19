@@ -71,13 +71,13 @@ function UserDropdown() {
     const role = user?.role;
     if (role === "admin")    router.push("/admin/account");
     else if (role === "provider") router.push("/provider/account");
-    else router.push("/account");
+    else router.push("/user/account");
   }
 
   function handleLogout() {
     setOpen(false);
     clearAuth();
-    router.push("/dashboard");
+    router.push("/user/dashboard");
   }
 
   return (

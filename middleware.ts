@@ -23,21 +23,21 @@ const AUTH_API_ROUTES = ["/api/auth"];
 
 /** Page routes accessible without authentication */
 const PUBLIC_PAGE_ROUTES = [
-  "/dashboard",
-  "/workspace",
-  "/intake",
-  "/legal-professionals",
-  "/ai-settings",
-  "/email-login",
-  "/provider-email-login",
-  "/admin-email-login",
-  "/firm-email-login",
-  "/provider-signup",
-  "/firm-signup",
+  "/user/dashboard",
+  "/user/workspace",
+  "/user/intake",
+  "/user/legal-professionals",
+  "/user/ai-settings",
+  "/user/login",
+  "/provider/login",
+  "/admin/login",
+  "/firm/login",
+  "/provider/signup",
+  "/firm/signup",
   "/firm-agreement",
-  "/partner",
-  "/login",
-  "/email-verify",
+  "/auth/login",
+  "/auth/email-verify",
+  "/auth/partner",
   "/terms",
   "/privacy",
 ];
@@ -48,7 +48,7 @@ const PUBLIC_PAGE_ROUTES = [
  * "user" may only access /dashboard and /account.
  */
 const ROLE_ALLOWED_PREFIXES: Record<string, string[]> = {
-  user:       ["/dashboard", "/account", "/cases", "/chat", "/workspace", "/intake", "/legal-professionals", "/ai-settings"],
+  user:       ["/user"],
   provider:   ["/provider"],
   admin:      ["/admin"],
   firm_admin: ["/firm"],
@@ -56,7 +56,7 @@ const ROLE_ALLOWED_PREFIXES: Record<string, string[]> = {
 
 /** After login, each role lands here */
 const ROLE_HOME: Record<string, string> = {
-  user:       "/dashboard",
+  user:       "/user/dashboard",
   provider:   "/provider/dashboard",
   admin:      "/admin/dashboard",
   firm_admin: "/firm/dashboard",
