@@ -25,11 +25,11 @@ from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
 
 from nls_shared.auth.context import AuthContext
-from nls_shared.auth.guards import require_user_type
+from nls_shared.auth.guards import get_auth, require_user_type
 
 from app.deps import get_developer_service, get_user_service
 from app.schemas.api_key import ApiKeyCreate, ApiKeyCreated, ApiKeyListResponse, ApiKeyRead
-from app.schemas.developer import DeveloperRead, DeveloperUpdate
+from app.schemas.developer import DeveloperRead, DeveloperRegister, DeveloperUpdate
 from app.schemas.webhook import WebhookCreate, WebhookListResponse, WebhookRead
 from app.services.developer_service import DeveloperService
 from app.services.user_service import UserService
@@ -39,6 +39,24 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/developers", tags=["developers"])
 
 _require_developer = require_user_type("developer")
+
+
+# ── Self-registration ─────────────────────────────────────────────────────────
+
+
+@router.post(
+    "/register",
+    response_model=DeveloperRead,
+    status_code=status.HTTP_201_CREATED,
+    summary="Register as a developer — upgrades current user account",
+)
+async def register_as_developer(
+    payload: DeveloperRegister,
+    auth: AuthContext = Depends(get_auth),
+    dev_service: DeveloperService = Depends(get_developer_service),
+) -> DeveloperRead:
+    dev = await dev_service.register_developer(auth.clerk_user_id, payload)
+    return DeveloperRead.model_validate(dev)
 
 
 # ── Developer profile ─────────────────────────────────────────────────────────

@@ -5,14 +5,16 @@ from __future__ import annotations
 import logging
 import uuid
 
-from nls_shared.exceptions.base import ForbiddenError, NotFoundError
+from nls_shared.exceptions.base import ConflictError, NotFoundError
 
+from app.infra.clerk_client import ClerkClient
 from app.orm.api_key import ApiKey
 from app.orm.developer import Developer
 from app.orm.webhook import Webhook
 from app.repositories.developer_repository import DeveloperRepository
+from app.repositories.user_repository import UserRepository
 from app.schemas.api_key import ApiKeyCreate, ApiKeyCreated, ApiKeyRead
-from app.schemas.developer import DeveloperRead, DeveloperUpdate
+from app.schemas.developer import DeveloperRead, DeveloperRegister, DeveloperUpdate
 from app.schemas.webhook import WebhookCreate, WebhookRead
 
 logger = logging.getLogger(__name__)
@@ -22,9 +24,77 @@ class DeveloperNotFoundError(NotFoundError):
     default_detail = "Developer profile not found."
 
 
+class DeveloperAlreadyExistsError(ConflictError):
+    default_detail = "This account is already registered as a developer."
+
+
 class DeveloperService:
-    def __init__(self, repo: DeveloperRepository) -> None:
+    def __init__(
+        self,
+        repo: DeveloperRepository,
+        user_repo: UserRepository | None = None,
+        clerk_client: ClerkClient | None = None,
+    ) -> None:
         self._repo = repo
+        self._user_repo = user_repo
+        self._clerk = clerk_client
+
+    # ── Self-registration ─────────────────────────────────────────────────────
+
+    async def register_developer(
+        self,
+        clerk_user_id: str,
+        data: DeveloperRegister,
+    ) -> Developer:
+        """Upgrade an existing user account to developer type.
+
+        Updates Clerk publicMetadata first so the user's next JWT carries
+        user_type=developer, then creates the developers DB row.
+        """
+        if self._user_repo is None:
+            raise RuntimeError("UserRepository is required for register_developer.")
+
+        user = await self._user_repo.get_by_clerk_id(clerk_user_id)
+        if not user:
+            raise NotFoundError(
+                "No NLS profile found. Ensure the Clerk webhook was processed."
+            )
+
+        existing = await self._repo.get_by_user_id(user.id)
+        if existing:
+            raise DeveloperAlreadyExistsError()
+
+        # Sync to Clerk so the next JWT carries user_type=developer.
+        if self._clerk:
+            try:
+                metadata: dict = {"user_type": "developer"}
+                if data.company_name:
+                    metadata["company_name"] = data.company_name
+                if data.website_url:
+                    metadata["website_url"] = data.website_url
+                await self._clerk.update_user_public_metadata(clerk_user_id, metadata)
+                logger.info(
+                    "Clerk metadata synced for new developer: clerk_id=%s", clerk_user_id
+                )
+            except Exception as exc:
+                logger.warning(
+                    "DB developer row will be created but Clerk metadata sync failed "
+                    "for clerk_id=%s: %s",
+                    clerk_user_id, exc,
+                )
+        else:
+            logger.warning(
+                "Clerk client not configured — developer DB row created but "
+                "publicMetadata not synced. Set CLERK_SECRET_KEY to enable sync."
+            )
+
+        dev = await self._repo.create_developer(
+            user_id=user.id,
+            company_name=data.company_name,
+            website_url=data.website_url,
+        )
+        logger.info("Developer registered: user_id=%s clerk_id=%s", user.id, clerk_user_id)
+        return dev
 
     # ── Developer profile ─────────────────────────────────────────────────────
 

@@ -9,6 +9,13 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from nls_shared.schemas.pagination import PaginatedResponse
 
 
+class DeveloperRegister(BaseModel):
+    """POST /v1/developers/register — self-upgrade from user to developer."""
+
+    company_name: Optional[str] = Field(None, max_length=255)
+    website_url: Optional[str] = Field(None, max_length=2048)
+
+
 class DeveloperUpdate(BaseModel):
     """PATCH /v1/developers/me — partial update."""
 

@@ -77,6 +77,18 @@ def get_developer_repo(db: AsyncSession = Depends(get_db)) -> DeveloperRepositor
     return DeveloperRepository(db)
 
 
+# ── Clerk Management API client ───────────────────────────────────────────────
+
+
+def get_clerk_client() -> ClerkClient:
+    """
+    Returns a ClerkClient instance using the service's CLERK_SECRET_KEY.
+    This client is used for admin-initiated actions (ban, promote, etc.).
+    """
+    settings = get_settings()
+    return ClerkClient(clerk_secret_key=settings.clerk_secret_key)
+
+
 # ── Services ─────────────────────────────────────────────────────────────────
 
 
@@ -111,23 +123,14 @@ def get_user_service(
 def get_admin_service(
     admin_repo: AdminRepository = Depends(get_admin_repo),
     user_repo: UserRepository = Depends(get_user_repo),
+    clerk_client: ClerkClient = Depends(get_clerk_client),
 ) -> AdminService:
-    return AdminService(admin_repo, user_repo)
+    return AdminService(admin_repo, user_repo, clerk_client)
 
 
 def get_developer_service(
     developer_repo: DeveloperRepository = Depends(get_developer_repo),
+    user_repo: UserRepository = Depends(get_user_repo),
+    clerk_client: ClerkClient = Depends(get_clerk_client),
 ) -> DeveloperService:
-    return DeveloperService(developer_repo)
-
-
-# ── Clerk Management API client ───────────────────────────────────────────────
-
-
-def get_clerk_client() -> ClerkClient:
-    """
-    Returns a ClerkClient instance using the service's CLERK_SECRET_KEY.
-    This client is used for admin-initiated actions (ban, promote, etc.).
-    """
-    settings = get_settings()
-    return ClerkClient(clerk_secret_key=settings.clerk_secret_key)
+    return DeveloperService(developer_repo, user_repo, clerk_client)

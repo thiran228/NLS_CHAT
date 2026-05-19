@@ -14,6 +14,20 @@ Usage
     @router.post("/cases/{id}/accept")
     async def accept_case(auth: AuthContext = Depends(require_permission("org:cases:accept"))):
         ...
+
+    # Provider routes — combined user_type + org checks
+    @router.get("/firms/{firm_id}/cases")
+    async def list_firm_cases(auth: AuthContext = Depends(require_provider_in_firm())):
+        # auth.active_org_id is the firm's clerk_org_id
+        ...
+
+    @router.patch("/firms/{firm_id}/settings")
+    async def update_firm(auth: AuthContext = Depends(require_provider_with_org_role("org:firm_admin"))):
+        ...
+
+    @router.post("/cases/{id}/accept")
+    async def accept(auth: AuthContext = Depends(require_provider_with_permission("org:cases:accept"))):
+        ...
 """
 
 from __future__ import annotations
@@ -90,6 +104,72 @@ def require_permission(perm: str):
         auth: AuthContext = Depends(require_permission("org:cases:accept"))
     """
     def _dep(auth: AuthContext = Depends(get_auth)) -> AuthContext:
+        if perm not in auth.permissions:
+            raise ForbiddenError(f"Missing required permission: '{perm}'.")
+        return auth
+
+    return _dep
+
+
+# ── Provider + org combined guards ────────────────────────────────────────────
+# These are the standard choice for provider-catalog-service routes because
+# providers always operate in two contexts simultaneously: as a provider account
+# (user_type) and as a firm member (org role / permission).
+
+
+def require_provider_in_firm():
+    """
+    Requires user_type=provider AND an active org session (firm).
+
+    Use for any route that reads firm-scoped data but does not require a
+    specific role — e.g. listing the firm's cases or members.
+    The caller's active_org_id is the firm's clerk_org_id.
+    """
+    def _dep(auth: AuthContext = Depends(get_auth)) -> AuthContext:
+        if auth.user_type != "provider":
+            raise ForbiddenError("Only providers can access this endpoint.")
+        if not auth.active_org_id:
+            raise ForbiddenError("An active firm session is required. Switch to your firm in the app.")
+        return auth
+
+    return _dep
+
+
+def require_provider_with_org_role(org_role: str):
+    """
+    Requires user_type=provider AND active_org_role == org_role.
+
+    Use for firm-management actions that only firm admins can perform —
+    e.g. editing firm settings, adding/removing members.
+
+    Example::
+        auth: AuthContext = Depends(require_provider_with_org_role("org:firm_admin"))
+    """
+    def _dep(auth: AuthContext = Depends(get_auth)) -> AuthContext:
+        if auth.user_type != "provider":
+            raise ForbiddenError("Only providers can access this endpoint.")
+        if not auth.active_org_id:
+            raise ForbiddenError("An active firm session is required.")
+        if auth.active_org_role != org_role:
+            raise ForbiddenError(f"Requires org role '{org_role}'; got '{auth.active_org_role}'.")
+        return auth
+
+    return _dep
+
+
+def require_provider_with_permission(perm: str):
+    """
+    Requires user_type=provider AND a specific Clerk org permission.
+
+    Use for case-level actions where the permission is defined on the org role —
+    e.g. accepting a referral, uploading documents, viewing billing.
+
+    Example::
+        auth: AuthContext = Depends(require_provider_with_permission("org:cases:accept"))
+    """
+    def _dep(auth: AuthContext = Depends(get_auth)) -> AuthContext:
+        if auth.user_type != "provider":
+            raise ForbiddenError("Only providers can access this endpoint.")
         if perm not in auth.permissions:
             raise ForbiddenError(f"Missing required permission: '{perm}'.")
         return auth
