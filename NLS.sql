@@ -1,13 +1,13 @@
-CREATE TABLE "industries" (
-  "id" uuid PRIMARY KEY,
-  "name" varchar UNIQUE,
-  "display_name" varchar NOT NULL,
-  "icon_url" varchar,
-  "credential_label" varchar,
-  "regulatory_check_url" text,
-  "ai_system_prompt_prefix" text,
-  "active" boolean DEFAULT true,
-  "created_at" timestamptz DEFAULT (now())
+create table "industries" (
+  "id" uuid primary key,
+"name" varchar unique,
+"display_name" varchar not null,
+"icon_url" varchar,
+"credential_label" varchar,
+"regulatory_check_url" text,
+"ai_system_prompt_prefix" text,
+"active" boolean default true,
+"created_at" timestamptz default (now())
 );
 
 CREATE TABLE "service_categories" (
