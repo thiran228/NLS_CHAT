@@ -25,16 +25,13 @@ const NLSGem = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 const AIAvatar = () => (
-  <div className="flex-shrink-0 rounded-full flex items-center justify-center"
-    style={{ width: 32, height: 32, background: "#5B5BD6" }}>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-      <path d="M12 2C10 5 10 7 12 9C14 7 14 5 12 2Z" fill="white"/>
-      <path d="M22 12C19 10 17 10 15 12C17 14 19 14 22 12Z" fill="white"/>
-      <path d="M12 22C14 19 14 17 12 15C10 17 10 19 12 22Z" fill="white"/>
-      <path d="M2 12C5 14 7 14 9 12C7 10 5 10 2 12Z" fill="white"/>
-      <path d="M12 9C10 10 9 10 9 12C10 13 10 14 12 15C14 14 15 13 15 12C15 10 14 10 12 9Z" fill="white" opacity="0.5"/>
-    </svg>
-  </div>
+  <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
+    <path d="M0 24C0 10.7452 10.7452 0 24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24Z" fill="#5D81E1"/>
+    <path d="M29.4302 17.4316L23.9999 12L18.5684 17.4316C18.8839 18.3053 20.7684 21.0526 23.9999 21.0526C27.2315 21.0526 29.1147 18.3049 29.4302 17.4316Z" fill="white"/>
+    <path d="M29.4302 30.5683L23.9999 35.9999L18.5684 30.5683C18.8839 29.6946 20.7684 26.9473 23.9999 26.9473C27.2315 26.9473 29.1147 29.695 29.4302 30.5683Z" fill="white"/>
+    <path d="M17.4316 18.5693L12 23.9996L17.4316 29.4311C18.3053 29.1156 21.0526 27.2311 21.0526 23.9996C21.0526 20.768 18.3049 18.8848 17.4316 18.5693Z" fill="white"/>
+    <path d="M30.5683 18.5693L35.9999 23.9996L30.5683 29.4311C29.6946 29.1156 26.9473 27.2311 26.9473 23.9996C26.9473 20.768 29.695 18.8848 30.5683 18.5693Z" fill="white"/>
+  </svg>
 );
 const ChipGemIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
@@ -57,6 +54,180 @@ const LogOutIcon = () => (
     <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
   </svg>
 );
+
+/* ── Message action bar icons ── */
+const CopyIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+  </svg>
+);
+const CheckIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+);
+const ThumbUpIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/>
+    <path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/>
+  </svg>
+);
+const ThumbDownIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10z"/>
+    <path d="M17 2h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/>
+  </svg>
+);
+const ShareIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/>
+    <polyline points="16 6 12 2 8 6"/>
+    <line x1="12" y1="2" x2="12" y2="15"/>
+  </svg>
+);
+const RegenerateIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="1 4 1 10 7 10"/>
+    <path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+  </svg>
+);
+const MoreIcon = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+  </svg>
+);
+
+/* ── Per-message action bar ── */
+function MessageActions({
+  content,
+  onRegenerate,
+}: {
+  content: string;
+  onRegenerate: () => void;
+}) {
+  const [copied,   setCopied]   = useState(false);
+  const [vote,     setVote]     = useState<"up" | "down" | null>(null);
+  const [showMore, setShowMore] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showMore) return;
+    const h = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setShowMore(false);
+    };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, [showMore]);
+
+  function handleCopy() {
+    navigator.clipboard.writeText(content).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  function handleShare() {
+    if (navigator.share) {
+      navigator.share({ text: content }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(content).catch(() => {});
+    }
+  }
+
+  const base: React.CSSProperties = {
+    display: "flex", alignItems: "center", justifyContent: "center",
+    width: 26, height: 26, borderRadius: 6, border: "none",
+    cursor: "pointer", background: "transparent",
+    transition: "background 0.12s, color 0.12s",
+  };
+
+  const activeColor  = "#1C1917";
+  const defaultColor = "#C0BCB8";
+  const hoverBg      = "#EAE7E2";
+
+  return (
+    <div className="flex items-center gap-0.5 mt-2 pb-3">
+
+      {/* Copy */}
+      <button title={copied ? "Copied!" : "Copy"}
+        style={{ ...base, color: copied ? "#5B5BD6" : defaultColor }}
+        onClick={handleCopy}
+        onMouseEnter={e => { e.currentTarget.style.background = hoverBg; e.currentTarget.style.color = activeColor; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = copied ? "#5B5BD6" : defaultColor; }}>
+        {copied ? <CheckIcon /> : <CopyIcon />}
+      </button>
+
+      {/* Thumbs up */}
+      <button title="Good response"
+        style={{ ...base, color: vote === "up" ? "#5B5BD6" : defaultColor }}
+        onClick={() => setVote(v => v === "up" ? null : "up")}
+        onMouseEnter={e => { e.currentTarget.style.background = hoverBg; e.currentTarget.style.color = vote === "up" ? "#5B5BD6" : activeColor; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = vote === "up" ? "#5B5BD6" : defaultColor; }}>
+        <ThumbUpIcon />
+      </button>
+
+      {/* Thumbs down */}
+      <button title="Bad response"
+        style={{ ...base, color: vote === "down" ? "#A0362A" : defaultColor }}
+        onClick={() => setVote(v => v === "down" ? null : "down")}
+        onMouseEnter={e => { e.currentTarget.style.background = hoverBg; e.currentTarget.style.color = vote === "down" ? "#A0362A" : activeColor; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = vote === "down" ? "#A0362A" : defaultColor; }}>
+        <ThumbDownIcon />
+      </button>
+
+      {/* Divider */}
+      <span style={{ width: 1, height: 12, background: "#E0DDD8", margin: "0 3px", flexShrink: 0 }} />
+
+      {/* Share */}
+      <button title="Share"
+        style={{ ...base, color: defaultColor }}
+        onMouseEnter={e => { e.currentTarget.style.background = hoverBg; e.currentTarget.style.color = activeColor; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = defaultColor; }}
+        onClick={handleShare}>
+        <ShareIcon />
+      </button>
+
+      {/* Regenerate */}
+      <button title="Regenerate response"
+        style={{ ...base, color: defaultColor }}
+        onMouseEnter={e => { e.currentTarget.style.background = hoverBg; e.currentTarget.style.color = activeColor; }}
+        onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = defaultColor; }}
+        onClick={onRegenerate}>
+        <RegenerateIcon />
+      </button>
+
+      {/* More */}
+      <div ref={moreRef} className="relative">
+        <button title="More"
+          style={{ ...base, color: showMore ? activeColor : defaultColor, background: showMore ? hoverBg : "transparent" }}
+          onMouseEnter={e => { e.currentTarget.style.background = hoverBg; e.currentTarget.style.color = activeColor; }}
+          onMouseLeave={e => { e.currentTarget.style.background = showMore ? hoverBg : "transparent"; e.currentTarget.style.color = showMore ? activeColor : defaultColor; }}
+          onClick={() => setShowMore(v => !v)}>
+          <MoreIcon />
+        </button>
+        {showMore && (
+          <div className="absolute bottom-full mb-1.5 left-0 z-50 rounded-xl py-1 min-w-[168px]"
+            style={{ background: "white", boxShadow: "0 8px 24px rgba(0,0,0,0.10)", border: "1px solid #EAE7E2" }}>
+            {[
+              { label: "Copy as plain text", action: handleCopy },
+              { label: "Save to Workspace",  action: () => {} },
+              { label: "Report issue",        action: () => {} },
+            ].map(item => (
+              <button key={item.label}
+                className="w-full text-left px-4 py-2 text-[12px] text-[#1C1917] transition-colors"
+                onMouseEnter={e => (e.currentTarget.style.background = "#F5F2ED")}
+                onMouseLeave={e => (e.currentTarget.style.background = "transparent")}
+                onClick={() => { item.action(); setShowMore(false); }}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const TypingIndicator = () => (
   <div className="flex gap-3 py-4" style={{ animation: "msgIn 0.25s ease both" }}>
@@ -133,6 +304,45 @@ function InlineUserMenu() {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/* ── Message row ── */
+function AIMessageRow({
+  message,
+  onRegenerate,
+}: {
+  message: ChatMessage;
+  onRegenerate: () => void;
+}) {
+  if (message.role === "user") {
+    return (
+      <div className="flex justify-end py-3" style={{ animation: "msgIn 0.3s ease both" }}>
+        <div
+          className="max-w-[75%] px-4 py-2.5 text-[14px] leading-relaxed"
+          style={{
+            background: "#F0EDE8",
+            borderRadius: "18px 18px 4px 18px",
+            color: "#1C1917",
+          }}
+        >
+          {message.content}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ animation: "msgIn 0.3s ease both" }}>
+      <div className="flex gap-3 pt-4">
+        <AIAvatar />
+        <div className="flex-1 min-w-0 pt-0.5">
+          <p className="text-[14px] text-[#1C1917] leading-relaxed whitespace-pre-line">{message.content}</p>
+          <MessageActions content={message.content} onRegenerate={onRegenerate} />
+        </div>
+      </div>
+      <hr style={{ borderColor: "#EAE7E2" }} />
     </div>
   );
 }
@@ -314,18 +524,16 @@ function DashboardInner() {
                 ) : (
                   /* ── Messages ── */
                   <div className="pt-6 pb-44" style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 11rem)" }}>
-                    {messages.map((m) => (
-                      <div key={m.id} style={{ animation: "msgIn 0.3s ease both" }}>
-                        {m.role === "user" ? (
-                          <div className="py-4 text-[14px] text-[#1C1917] leading-relaxed">{m.content}</div>
-                        ) : (
-                          <div className="flex gap-3 py-4">
-                            <AIAvatar />
-                            <p className="text-[14px] text-[#1C1917] leading-relaxed whitespace-pre-line flex-1 pt-0.5">{m.content}</p>
-                          </div>
-                        )}
-                        <hr style={{ borderColor: "#EAE7E2" }} />
-                      </div>
+                    {messages.map((m, idx) => (
+                      <AIMessageRow
+                        key={m.id}
+                        message={m}
+                        onRegenerate={() => {
+                          // Find the most recent user message before this AI message
+                          const prevUser = [...messages].slice(0, idx).reverse().find(x => x.role === "user");
+                          if (prevUser) handleSend(prevUser.content);
+                        }}
+                      />
                     ))}
                     {typing && <TypingIndicator />}
                     <div ref={bottomRef} />
